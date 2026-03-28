@@ -67,8 +67,6 @@ class _ModernMahasiswaAktifCardState
           margin: const EdgeInsets.only(bottom: 16),
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
               colors: [
                 Colors.white,
                 gradientColors[0].withValues(alpha: 0.05),
@@ -84,35 +82,25 @@ class _ModernMahasiswaAktifCardState
             ],
             border: Border.all(
               color: gradientColors[0].withValues(alpha: 0.1),
-              width: 1,
             ),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                /// Avatar
+                /// Avatar (pakai huruf dari title)
                 Container(
                   width: 60,
                   height: 60,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: gradientColors,
-                    ),
+                    gradient: LinearGradient(colors: gradientColors),
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: gradientColors[0].withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
                   ),
                   child: Center(
                     child: Text(
-                      widget.mahasiswa.nama.substring(0, 1).toUpperCase(),
+                      widget.mahasiswa.title
+                          .substring(0, 1)
+                          .toUpperCase(),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -129,56 +117,45 @@ class _ModernMahasiswaAktifCardState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      /// Title
                       Text(
-                        widget.mahasiswa.nama,
+                        widget.mahasiswa.title,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: -0.3,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
+
                       const SizedBox(height: 8),
 
                       _buildInfoRow(
-                        Icons.badge_outlined,
-                        'NIM: ${widget.mahasiswa.nim}',
+                        Icons.person_outline,
+                        'User ID: ${widget.mahasiswa.userId}',
                       ),
+
                       const SizedBox(height: 4),
 
                       _buildInfoRow(
-                        Icons.email_outlined,
-                        widget.mahasiswa.email,
+                        Icons.numbers,
+                        'Post ID: ${widget.mahasiswa.id}',
                       ),
+
                       const SizedBox(height: 4),
 
                       _buildInfoRow(
-                        Icons.school_outlined,
-                        widget.mahasiswa.jurusan,
-                      ),
-                      const SizedBox(height: 4),
-
-                      _buildInfoRow(
-                        Icons.calendar_today_outlined,
-                        'Angkatan: ${widget.mahasiswa.angkatan}',
+                        Icons.description_outlined,
+                        widget.mahasiswa.body,
                       ),
                     ],
                   ),
                 ),
 
-                /// Arrow
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: gradientColors[0].withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 16,
-                    color: gradientColors[0],
-                  ),
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 16,
+                  color: gradientColors[0],
                 ),
               ],
             ),
@@ -196,10 +173,7 @@ class _ModernMahasiswaAktifCardState
         Expanded(
           child: Text(
             text,
-            style: TextStyle(
-              fontSize: 13,
-              color: Colors.grey[700],
-            ),
+            style: TextStyle(fontSize: 13, color: Colors.grey[700]),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -234,8 +208,8 @@ class MahasiswaAktifListView extends StatelessWidget {
           return useModernCard
               ? ModernMahasiswaAktifCard(mahasiswa: mahasiswa)
               : ListTile(
-                  title: Text(mahasiswa.nama),
-                  subtitle: Text(mahasiswa.email),
+                  title: Text(mahasiswa.title),
+                  subtitle: Text(mahasiswa.body),
                 );
         },
       ),

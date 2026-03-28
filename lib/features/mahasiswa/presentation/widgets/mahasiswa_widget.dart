@@ -100,17 +100,10 @@ class _ModernMahasiswaCardState extends State<ModernMahasiswaCard>
                       colors: gradientColors,
                     ),
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: gradientColors[0].withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
                   ),
                   child: Center(
                     child: Text(
-                      widget.mahasiswa.nama.substring(0, 1).toUpperCase(),
+                      widget.mahasiswa.name.substring(0, 1).toUpperCase(),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -128,11 +121,10 @@ class _ModernMahasiswaCardState extends State<ModernMahasiswaCard>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.mahasiswa.nama,
+                        widget.mahasiswa.name,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: -0.3,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -140,8 +132,14 @@ class _ModernMahasiswaCardState extends State<ModernMahasiswaCard>
                       const SizedBox(height: 8),
 
                       _buildInfoRow(
-                        Icons.badge_outlined,
-                        'NIM: ${widget.mahasiswa.nim}',
+                        Icons.numbers,
+                        'ID: ${widget.mahasiswa.id}',
+                      ),
+                      const SizedBox(height: 4),
+
+                      _buildInfoRow(
+                        Icons.article_outlined,
+                        'Post ID: ${widget.mahasiswa.postId}',
                       ),
                       const SizedBox(height: 4),
 
@@ -152,14 +150,13 @@ class _ModernMahasiswaCardState extends State<ModernMahasiswaCard>
                       const SizedBox(height: 4),
 
                       _buildInfoRow(
-                        Icons.school_outlined,
-                        widget.mahasiswa.jurusan,
+                        Icons.text_snippet_outlined,
+                        widget.mahasiswa.body,
                       ),
                     ],
                   ),
                 ),
 
-                /// Arrow
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
@@ -224,9 +221,18 @@ class MahasiswaListView extends StatelessWidget {
           final mahasiswa = mahasiswaList[index];
 
           return useModernCard
-              ? ModernMahasiswaCard(mahasiswa: mahasiswa)
+              ? ModernMahasiswaCard(
+                  mahasiswa: mahasiswa,
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Detail: ${mahasiswa.name}'),
+                      ),
+                    );
+                  },
+                )
               : ListTile(
-                  title: Text(mahasiswa.nama),
+                  title: Text(mahasiswa.name),
                   subtitle: Text(mahasiswa.email),
                 );
         },
