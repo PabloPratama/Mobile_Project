@@ -1,30 +1,26 @@
 import 'package:dio/dio.dart';
+import 'package:tester/core/network/dio_client.dart';
 import 'package:tester/features/mahasiswa/data/models/mahasiswa_model.dart';
 
 class MahasiswaRepository {
-  final Dio _dio = Dio(
-    BaseOptions(
-      headers: {
-        'Accept': 'application/json',
-        'User-Agent': 'Mozilla/5.0',
-      },
-    ),
-  );
+  final DioClient _dioClient;
+
+  MahasiswaRepository({DioClient? dioClient})
+      : _dioClient = dioClient ?? DioClient();
 
   Future<List<MahasiswaModel>> getMahasiswaList() async {
     try {
-      final response = await _dio.get(
-        'https://jsonplaceholder.typicode.com/comments',
-      );
+      final response = await _dioClient.dio.get('/comments');
 
-      if (response.statusCode == 200) {
-        final List<dynamic> data = response.data;
-        return data.map((json) => MahasiswaModel.fromJson(json)).toList();
-      } else {
-        throw Exception('Gagal memuat data mahasiswa: ${response.statusCode}');
-      }
-    } catch (e) {
-      throw Exception('Error: $e');
+      final List<dynamic> data = response.data;
+
+      return data
+          .map((json) => MahasiswaModel.fromJson(json))
+          .toList();
+    } on DioException catch (e) {
+      throw Exception(
+        'Gagal memuat data mahasiswa: ${e.response?.statusCode} - ${e.message}',
+      );
     }
   }
 }
